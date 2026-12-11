@@ -1,106 +1,603 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-  <!-- Basic -->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Free Market Education – Start Today</title>
-  <meta name="description" content="100% free stock market education. Learn chart reading, technical analysis, and risk management. No buy/sell tips. For learning purpose only.">
-  <link rel="canonical" href="https://example.com/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Salman Memon - Market Education & Analysis</title>
+  <meta name="description" content="Educational stock market analysis, chart reading, and Nifty & BankNifty learning community.">
+  
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1678037793870979');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1678037793870979&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 
-  <!-- Performance -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet">
-
-  <!-- Favicons (optional) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Free Market Education – Start Today">
-  <meta property="og:description" content="Learn charts & risk management. No buy/sell tips. 100% educational.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://example.com/">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?q=80&w=1600&auto=format&fit=crop">
-
-  <!-- Minimal CSS (inline for speed) -->
   <style>
-    :root{
-      --bg1:#0c0c1d;
-      --bg2:#1a1a2b;
-      --brand: #ff6699;
-      --brand-2:#00f0ff;
-      --text:#ffffff;
-      --muted:#b5b5c3;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0}
-    body{
-      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color:var(--text);
-      background:
-        linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.45)),
-        url('https://images.unsplash.com/photo-1516251193007-45ef944ab0c6?q=80&w=1600&auto=format&fit=crop') no-repeat center/cover fixed;
-      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-      min-height:100vh;
+
+    body {
+      background-color: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 0;
     }
-    .container{
-      max-width:520px; margin:0 auto; padding:24px 18px; text-align:center; min-height:100vh; display:flex; flex-direction:column; justify-content:center;
-      backdrop-filter: saturate(130%);
+
+    /* Keyframe Animations (100% Visible - No opacity: 0 hiding) */
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75); transform: scale(0.95); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); transform: scale(1.1); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); transform: scale(0.95); }
     }
-    .badge{display:inline-block; font-size:.78rem; padding:6px 10px; border:1px solid #2a2a3a; border-radius:999px; color:#d6eaff; background:rgba(0,240,255,.08); margin-bottom:14px}
-    h1{font-size:1.9rem; line-height:1.2; margin:6px 0 10px; background:linear-gradient(90deg,var(--brand-2),var(--brand)); -webkit-background-clip:text; background-clip:text; color:transparent;}
-    .sub{font-size:1rem; color:var(--muted); margin:0 auto 16px; max-width:36ch}
-    .pill{
-      display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:rgba(0,255,153,.07); border:1px dashed rgba(0,255,153,.35); color:#d8ffe9; font-size:.9rem; margin:6px 0 18px;
+
+    @keyframes avatarGlow {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(37, 99, 235, 0.45), 0 0 36px rgba(59, 130, 246, 0.25);
+        transform: translateY(0px);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(37, 99, 235, 0.85), 0 0 50px rgba(96, 165, 250, 0.5);
+        transform: translateY(-4px);
+      }
     }
-    ul.bullets{list-style:none; padding:0; margin:0 0 18px}
-    ul.bullets li{margin:8px 0; color:#e9eef9}
-    .cta{
-      display:inline-block; text-decoration:none; background:var(--brand); color:#041b14; padding:14px 18px; font-weight:700; border-radius:12px; box-shadow:0 0 0 0 rgba(0,255,153,.6); transform:translateZ(0);
-      transition:transform .15s ease;
-      animation:pulse 1.6s infinite;
+
+    @keyframes btnGlowPulse {
+      0%, 100% {
+        box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5), 0 0 14px rgba(59, 130, 246, 0.35);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 8px 30px rgba(37, 99, 235, 0.85), 0 0 24px rgba(96, 165, 250, 0.7);
+        transform: scale(1.02);
+      }
     }
-    .cta:active{transform:scale(.98)}
-    @keyframes pulse{
-      0%{box-shadow:0 0 0 0 rgba(0,255,153,.55)}
-      70%{box-shadow:0 0 0 20px rgba(0,255,153,0)}
-      100%{box-shadow:0 0 0 0 rgba(0,255,153,0)}
+
+    @keyframes shimmerSweep {
+      0% { left: -100%; }
+      40%, 100% { left: 150%; }
     }
-    .fineprint{font-size:.86rem; color:var(--muted); margin:18px auto 0; max-width:44ch}
-    .disclaimer{font-size:.78rem; color:#9aa4b2; margin:18px auto 0; max-width:50ch}
-    .safe{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; color:#a1ffd6; font-size:.9rem}
-    .shield{width:18px; height:18px; display:inline-block; border-radius:4px; background:linear-gradient(135deg,#0df,#0f9)}
-    footer{opacity:.8; margin-top:22px; font-size:.78rem; color:#9aa4b2}
+
+    @keyframes amberBorderGlow {
+      0%, 100% { box-shadow: 0 0 8px rgba(245, 158, 11, 0.2); }
+      50% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.55); }
+    }
+
+    /* Mobile Container */
+    .mobile-container {
+      width: 100%;
+      max-width: 430px;
+      background: #ffffff;
+      min-height: 100vh;
+      padding: 24px 16px 36px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Active Community Badge */
+    .online-badge {
+      display: inline-flex;
+      align-items: center;
+      background-color: #dcfce7;
+      color: #15803d;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.25);
+    }
+
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #22c55e;
+      border-radius: 50%;
+      margin-right: 8px;
+      animation: pulseDot 1.6s infinite;
+    }
+
+    /* Profile Avatar */
+    .avatar-wrapper {
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      padding: 3.5px;
+      background: linear-gradient(135deg, #60a5fa, #2563eb, #1d4ed8);
+      margin-bottom: 14px;
+      animation: avatarGlow 3s ease-in-out infinite;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background-color: #e2e8f0;
+      display: block;
+    }
+
+    /* Profile Info */
+    .profile-name {
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .sub-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .trophy-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #2563eb;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-shadow: 0 0 10px rgba(37, 99, 235, 0.2);
+    }
+
+    .stars {
+      color: #f59e0b;
+      font-size: 15px;
+      letter-spacing: 2px;
+      margin-bottom: 2px;
+      text-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+    }
+
+    .rating-count {
+      color: #64748b;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    /* CTA Buttons - Guaranteed Always Visible */
+    .cta-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      background-color: #2563eb;
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #ffffff !important;
+      text-decoration: none !important;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 15px 16px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      opacity: 1 !important;
+      visibility: visible !important;
+      animation: btnGlowPulse 2.2s infinite ease-in-out;
+      transition: transform 0.15s ease;
+    }
+
+    .cta-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .cta-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.4) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-25deg);
+      animation: shimmerSweep 3s infinite;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Stats Grid */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 4px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.06);
+    }
+
+    .stat-number {
+      font-size: 17px;
+      font-weight: 800;
+      color: #2563eb;
+      margin-bottom: 2px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    /* Headings */
+    .headline {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+
+    .headline span {
+      color: #2563eb;
+    }
+
+    .sub-headline {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 14px;
+    }
+
+    /* Limited Access Banner */
+    .limited-box {
+      width: 100%;
+      background: #fffbeb;
+      border: 1px dashed #f59e0b;
+      color: #b45309;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 14px;
+      animation: amberBorderGlow 2.5s infinite ease-in-out;
+    }
+
+    /* Features List */
+    .features-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .feature-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .feature-icon {
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .feature-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    /* Legal & Compliance Footer */
+    .legal-section {
+      width: 100%;
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    .disclaimer-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #64748b;
+      margin-bottom: 10px;
+    }
+
+    .disclaimer-box strong {
+      color: #334155;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      color: #2563eb;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Modal for Terms & Privacy */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      max-width: 400px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: left;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-card h3 {
+      font-size: 16px;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .modal-close {
+      width: 100%;
+      padding: 10px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body>
-  <main class="container">
-    <span class="badge">100% Educational • Policy Safe</span>
-    <h1>Free Market Education – Start Today</h1>
-    <p class="sub">Education only – no investment advice</p>
 
-    <div class="pill">🚫 No Buy/Sell Tips • ✅ For Learning Purpose Only</div>
+  <div class="mobile-container">
+    <!-- Active Community Badge -->
+    <div class="online-badge">
+      <span class="online-dot"></span>
+      Active Market Learning Community
+    </div>
 
-    <ul class="bullets" aria-label="What you'll learn">
-      <li>• Chart basics & risk rules (no return promises)</li>
-      <li>• How to read trends without speculation</li>
-      <li>• Market discipline & common mistakes</li>
-    </ul>
+    <!-- Profile Avatar -->
+    <div class="avatar-wrapper">
+      <img src="salmaan.jpeg" alt="Salman Memon" class="avatar-img">
+    </div>
 
-    <!-- CTA goes to a page-specific bridge -->
-    <a class="cta" href="bridge-lp83.html" rel="nofollow">Start Learning</a>
+    <!-- Profile Info -->
+    <div class="profile-name">SALMAN MEMON</div>
+    <div class="sub-title">( HALAL WORK )</div>
+    <div class="trophy-text">📊 Stock Market Education & Chart Analysis</div>
 
-    <div class="safe"><span class="shield" aria-hidden="true"></span> Ad Policy Friendly Content</div>
+    <div class="stars">★★★★★</div>
+    <div class="rating-count">Community Feedback: 4.9/5 (2,340 Members)</div>
 
-    <p class="fineprint">We focus on concepts & frameworks suitable for beginners.</p>
-    <p class="disclaimer"><em>This website is for educational purposes only. We do not provide investment, trading, or financial advice.</em></p>
+    <!-- CTA 1 -->
+    <a href="https://t.me/+3oxq1ve6Pdk2MGI1" class="cta-btn" onclick="return handleTelegramJoin(event, this)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      <span>Join Free Telegram Channel →</span>
+    </a>
 
-    <footer>© <span id="y"></span> Market Basics Learning Hub</footer>
-  </main>
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-number">50K+</div>
+        <div class="stat-label">Subscribers</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">5+ Yrs</div>
+        <div class="stat-label">Experience</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">Daily</div>
+        <div class="stat-label">Chart Updates</div>
+      </div>
+    </div>
 
+    <!-- Text Highlight -->
+    <div class="headline">
+      Get <span>FREE</span> Educational Analysis<br>
+      for NIFTY, BANKNIFTY & SENSEX
+    </div>
+    <div class="sub-headline">Learn technical levels, price action & market structure daily</div>
+
+    <!-- Limited Access -->
+    <div class="limited-box">
+      📢 Free Community Access Open Now
+    </div>
+
+    <!-- Features -->
+    <div class="features-list">
+      <div class="feature-card">
+        <span class="feature-icon">📈</span>
+        <span class="feature-title">Daily Nifty & BankNifty Support/Resistance</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🎓</span>
+        <span class="feature-title">Educational Chart & Price Action Analysis</span>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">👥</span>
+        <span class="feature-title">50,000+ Learners & Traders Community</span>
+      </div>
+    </div>
+
+    <!-- CTA 2 -->
+    <a href="https://t.me/+3oxq1ve6Pdk2MGI1" class="cta-btn" onclick="return handleTelegramJoin(event, this)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      <span>Join Free Telegram Channel →</span>
+    </a>
+
+    <!-- Disclaimers & Terms -->
+    <div class="legal-section">
+      <div class="disclaimer-box">
+        <strong>SEBI & Investment Disclaimer:</strong> We are <strong>NOT</strong> a SEBI-registered investment advisor or research analyst. All content, charts, and levels shared on this page and in our Telegram channel are strictly for <strong>educational and informational purposes only</strong>. We do not provide guaranteed returns, tips, or portfolio management services. Trading in equities and derivatives involves substantial market risk. Please consult a SEBI-registered financial advisor before making any investment decisions.
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>Meta / Facebook Disclaimer:</strong> This website is not a part of the Facebook™ website or Meta Platforms, Inc. Additionally, this site is NOT endorsed by Facebook™ or Meta in any way. FACEBOOK™ is a trademark of Meta Platforms, Inc.
+      </div>
+
+      <div class="footer-links">
+        <button type="button" onclick="openModal('termsModal')">Terms & Conditions</button>
+        <button type="button" onclick="openModal('privacyModal')">Privacy Policy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terms & Conditions Modal -->
+  <div id="termsModal" class="modal-overlay" onclick="closeModal('termsModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3>Terms & Conditions</h3>
+      <p>1. <strong>Educational Purpose Only:</strong> By accessing this website and joining our Telegram channel, you agree that all shared analysis is strictly for learning and educational purposes.</p>
+      <p>2. <strong>No Financial Advice:</strong> Nothing shared constitutes personalized financial advice or a recommendation to buy or sell any security.</p>
+      <p>3. <strong>User Responsibility:</strong> You are solely responsible for your own trading and investment decisions, profits, or losses.</p>
+      <p>4. <strong>No Refund / Free Access:</strong> Joining the main Telegram community is free. Beware of fake accounts impersonating Salman Memon asking for money.</p>
+      <button type="button" class="modal-close" onclick="closeModal('termsModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal -->
+  <div id="privacyModal" class="modal-overlay" onclick="closeModal('privacyModal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3>Privacy Policy</h3>
+      <p>1. <strong>Data Collection:</strong> We do not collect sensitive personal or financial information on this landing page.</p>
+      <p>2. <strong>Analytics & Meta Pixel:</strong> This page uses standard Meta Pixel tracking solely to measure ad performance and prevent automated bot traffic.</p>
+      <p>3. <strong>Third-Party Links:</strong> Clicking the join button redirects you to Telegram, which is governed by Telegram's own privacy policy.</p>
+      <button type="button" class="modal-close" onclick="closeModal('privacyModal')">Close</button>
+    </div>
+  </div>
+
+  <!-- Fake Click / Bot Protection & Mobile-Safe Redirect Script -->
   <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
+    let humanInteracted = false;
+    let joinTriggered = false;
+    const pageLoadTime = Date.now();
+    const TELEGRAM_URL = "https://t.me/+3oxq1ve6Pdk2MGI1";
+
+    ['mousemove', 'touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, () => {
+        humanInteracted = true;
+      }, { once: true, passive: true });
+    });
+
+    function handleTelegramJoin(event, btn) {
+      if (joinTriggered) {
+        event.preventDefault();
+        return false;
+      }
+
+      const timeOnPage = Date.now() - pageLoadTime;
+      const isWebDriver = navigator.webdriver === true;
+
+      if (isWebDriver || (!humanInteracted && timeOnPage < 600)) {
+        return true;
+      }
+
+      event.preventDefault();
+      joinTriggered = true;
+
+      const labelSpan = btn.querySelector('span');
+      const originalText = labelSpan.textContent;
+      labelSpan.textContent = 'Opening Telegram...';
+
+      if (typeof fbq === 'function') {
+        fbq('track', 'Lead', {
+          content_name: 'Salman Memon Telegram Join',
+          content_category: 'Stock Market Education'
+        });
+      }
+
+      setTimeout(() => {
+        window.location.href = TELEGRAM_URL;
+        setTimeout(() => {
+          labelSpan.textContent = originalText;
+          joinTriggered = false;
+        }, 2000);
+      }, 300);
+
+      return false;
+    }
+
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
   </script>
+
 </body>
 </html>
